@@ -52,7 +52,7 @@ ipcMain.handle('dialog:openDirectory', async () => {
 
 ipcMain.handle('fs:readDirectory', async (_, dirPath: string) => {
   const files = fs.readdirSync(dirPath)
-  const imageExts = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tiff']
+  const imageExts = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.tiff', '.heic', '.heif']
   const images = files
     .filter(file => {
       const ext = path.extname(file).toLowerCase()

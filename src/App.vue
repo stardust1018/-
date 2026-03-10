@@ -23,7 +23,7 @@
             :class="{ active: index === imageStore.currentIndex }"
             @click="imageStore.setCurrentIndex(index)"
           >
-            <img :src="img.path" alt="" />
+            <img :src="thumbUrls[img.path] || img.path" alt="" @load="async () => { if ((img.path.toLowerCase().endsWith('.heic') || img.path.toLowerCase().endsWith('.heif')) && !thumbUrls[img.path]) { thumbUrls[img.path] = await convertHeic(img.path) } }" />
             <div class="thumb-status" :class="img.printStatus">
               <el-icon v-if="img.printStatus === 'pending'"><Clock /></el-icon>
               <el-icon v-if="img.printStatus === 'printed'"><Check /></el-icon>
@@ -34,7 +34,7 @@
       <el-main class="image-area">
         <div v-if="imageStore.currentImage" class="image-container">
           <img 
-            :src="imageStore.currentImage.path" 
+            :src="currentImageUrl" 
             alt=""
             :style="{ transform: `scale(${imageStore.scale}) rotate(${imageStore.rotation}deg)` }"
           />
@@ -94,8 +94,35 @@
 
 <script setup lang="ts">
 import { useImageStore } from './stores/image'
+import { ref, watch } from 'vue'
+import heic2any from 'heic2any'
 
 const imageStore = useImageStore()
+const currentImageUrl = ref('')
+const thumbUrls = ref<Record<string, string>>({})
+
+const convertHeic = async (path: string) => {
+  if (path.toLowerCase().endsWith('.heic') || path.toLowerCase().endsWith('.heif')) {
+    try {
+      const res = await fetch(path)
+      const blob = await res.blob()
+      const converted = await heic2any({ blob, toType: 'image/jpeg', quality: 0.8 }) as Blob
+      return URL.createObjectURL(converted)
+    } catch (e) {
+      console.error('HEIC转换失败', e)
+      return path
+    }
+  }
+  return path
+}
+
+watch(() => imageStore.currentImage, async (img) => {
+  if (img) {
+    currentImageUrl.value = await convertHeic(img.path)
+  } else {
+    currentImageUrl.value = ''
+  }
+}, { immediate: true })
 
 const openDir = async () => {
   const dirPath = await window.electronAPI.openDirectory()

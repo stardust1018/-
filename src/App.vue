@@ -13,7 +13,7 @@
         </el-button>
       </div>
     </el-header>
-    <el-container>
+    <el-container class="content-container">
       <el-aside width="220px" class="sidebar">
         <div class="thumb-list">
           <div 
@@ -127,6 +127,21 @@ const formatTime = (time: Date) => {
 .main-container {
   height: 100vh;
 }
+.content-wrapper {
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+.sidebar {
+  background: #f5f7fa;
+  border-right: 1px solid #e4e7ed;
+  overflow-y: auto !important;
+  height: 100%;
+}
+.content-container {
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -140,11 +155,7 @@ const formatTime = (time: Date) => {
   color: #666;
   font-size: 14px;
 }
-.sidebar {
-  background: #f5f7fa;
-  border-right: 1px solid #e4e7ed;
-  overflow-y: auto;
-}
+
 .thumb-list {
   padding: 10px;
 }

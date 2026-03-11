@@ -124,6 +124,14 @@ watch(() => imageStore.currentImage, async (img) => {
   }
 }, { immediate: true })
 
+watch(() => imageStore.images, async (images) => {
+  for (const img of images) {
+    if ((img.path.toLowerCase().endsWith('.heic') || img.path.toLowerCase().endsWith('.heif')) && !thumbUrls.value[img.path]) {
+      thumbUrls.value[img.path] = await convertHeic(img.path)
+    }
+  }
+}, { immediate: true })
+
 const openDir = async () => {
   const dirPath = await window.electronAPI.openDirectory()
   if (dirPath) {

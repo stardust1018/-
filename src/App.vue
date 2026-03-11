@@ -182,6 +182,7 @@ const formatTime = (time: Date) => {
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
+  padding-top: 36px;
   background: #fff;
   border-bottom: 1px solid #e4e7ed;
 }

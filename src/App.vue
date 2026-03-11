@@ -45,40 +45,40 @@
         </div>
       </el-main>
       <el-aside width="180px" class="toolbar">
-        <div class="tool-group">
+         <div class="tool-group">
           <h4>图片操作</h4>
-          <el-button @click="imageStore.prevImage" :disabled="imageStore.currentIndex === 0" block>
+          <el-button @click="imageStore.prevImage" :disabled="imageStore.currentIndex === 0" class="tool-btn">
             <el-icon><ArrowLeft /></el-icon> 上一张
           </el-button>
-          <el-button @click="imageStore.nextImage" :disabled="imageStore.currentIndex === imageStore.images.length - 1" block>
+          <el-button @click="imageStore.nextImage" :disabled="imageStore.currentIndex === imageStore.images.length - 1" class="tool-btn">
             <el-icon><ArrowRight /></el-icon> 下一张
           </el-button>
-          <el-button @click="imageStore.zoomIn" block>
+          <el-button @click="imageStore.zoomIn" class="tool-btn">
             <el-icon><ZoomIn /></el-icon> 放大
           </el-button>
-          <el-button @click="imageStore.zoomOut" block>
+          <el-button @click="imageStore.zoomOut" class="tool-btn">
             <el-icon><ZoomOut /></el-icon> 缩小
           </el-button>
-          <el-button @click="imageStore.rotateLeft" block>
+          <el-button @click="imageStore.rotateLeft" class="tool-btn">
             <el-icon><RefreshLeft /></el-icon> 左旋
           </el-button>
-          <el-button @click="imageStore.rotateRight" block>
+          <el-button @click="imageStore.rotateRight" class="tool-btn">
             <el-icon><RefreshRight /></el-icon> 右旋
           </el-button>
-          <el-button @click="imageStore.resetTransform" block>
+          <el-button @click="imageStore.resetTransform" class="tool-btn">
             <el-icon><Refresh /></el-icon> 重置
           </el-button>
         </div>
         <div class="tool-group">
           <h4>打印状态</h4>
-          <el-button @click="imageStore.setPrintStatus('unprinted')" type="info" block plain :disabled="!imageStore.currentImage">
-            未打印
+          <el-button @click="imageStore.setPrintStatus('unprinted')" type="info" plain :disabled="!imageStore.currentImage" class="tool-btn">
+            <el-icon><Clock /></el-icon> 未打印
           </el-button>
-          <el-button @click="imageStore.setPrintStatus('pending')" type="warning" block plain :disabled="!imageStore.currentImage">
-            待打印
+          <el-button @click="imageStore.setPrintStatus('pending')" type="warning" plain :disabled="!imageStore.currentImage" class="tool-btn">
+            <el-icon><Clock /></el-icon> 待打印
           </el-button>
-          <el-button @click="imageStore.setPrintStatus('printed')" type="success" block plain :disabled="!imageStore.currentImage">
-            已打印
+          <el-button @click="imageStore.setPrintStatus('printed')" type="success" plain :disabled="!imageStore.currentImage" class="tool-btn">
+            <el-icon><Check /></el-icon> 已打印
           </el-button>
         </div>
         <div class="info-group" v-if="imageStore.currentImage">
@@ -181,10 +181,10 @@ const formatTime = (time: Date) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
-  padding-top: 36px;
+  padding: 36px 20px 10px 20px;
   background: #fff;
   border-bottom: 1px solid #e4e7ed;
+  height: auto;
 }
 .dir-path {
   margin-left: 20px;
@@ -264,17 +264,79 @@ const formatTime = (time: Date) => {
   border-left: 1px solid #e4e7ed;
   padding: 15px;
   overflow-y: auto;
+  height: 100%;
 }
 .tool-group {
   margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
 }
 .tool-group h4 {
   margin-bottom: 10px;
   color: #333;
   font-size: 14px;
 }
-.tool-group .el-button {
+.tool-group :deep(.tool-btn) {
   margin-bottom: 8px;
+  width: 150px;
+  height: 32px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-sizing: border-box;
+}
+.tool-group :deep(.tool-btn .el-icon) {
+  width: 16px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.tool-group :deep(.tool-btn span) {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.tool-group h4 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 14px;
+}
+.tool-group :deep(.el-button) {
+  margin-bottom: 8px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+.tool-group :deep(.el-button .el-icon) {
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.tool-group :deep(.el-button span) {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.tool-group :deep(.el-button .el-icon) {
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.tool-group :deep(.el-button span) {
+  display: inline-block;
+}
+.tool-group h4 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 14px;
+}
+.tool-group :deep(.el-button) {
+  margin-bottom: 8px;
+  width: 100%;
+  justify-content: flex-start;
 }
 .info-group {
   font-size: 12px;

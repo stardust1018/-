@@ -277,26 +277,40 @@ const formatTime = (time: Date) => {
   font-size: 14px;
 }
 .tool-group :deep(.tool-btn) {
-  margin-bottom: 8px;
-  width: 150px;
-  height: 32px;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-  box-sizing: border-box;
+  margin-bottom: 8px !important;
+  width: 150px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 12px !important;
+  margin: 0 0 8px 0 !important;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  font-size: 14px !important;
+  font-weight: normal !important;
+  border-radius: 4px !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+.tool-group :deep(.tool-btn.is-plain) {
+  border-color: #dcdfe6 !important;
+  background: #fff !important;
 }
 .tool-group :deep(.tool-btn .el-icon) {
-  width: 16px;
-  margin-right: 6px;
-  flex-shrink: 0;
+  width: 16px !important;
+  height: 16px !important;
+  margin-right: 6px !important;
+  flex-shrink: 0 !important;
+  font-size: 16px !important;
 }
 .tool-group :deep(.tool-btn span) {
-  display: inline-block;
-  flex-shrink: 0;
-  line-height: 1;
+  line-height: 32px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .tool-group h4 {
   margin-bottom: 10px;

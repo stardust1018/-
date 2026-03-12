@@ -82,10 +82,24 @@
           </el-button>
         </div>
         <div class="info-group" v-if="imageStore.currentImage">
-          <h4>图片信息</h4>
+          <h4>基础信息</h4>
           <p>名称: {{ imageStore.currentImage.name }}</p>
           <p>大小: {{ formatSize(imageStore.currentImage.size) }}</p>
           <p>修改时间: {{ formatTime(imageStore.currentImage.mtime) }}</p>
+        </div>
+        <div class="info-group" v-if="exifInfo.make || exifInfo.model || exifInfo.dateTime">
+          <h4>EXIF拍摄信息</h4>
+          <p v-if="exifInfo.make || exifInfo.model">相机: {{ exifInfo.make }} {{ exifInfo.model }}</p>
+          <p v-if="exifInfo.dateTime">拍摄时间: {{ exifInfo.dateTime }}</p>
+          <p v-if="exifInfo.exposureTime">快门: {{ exifInfo.exposureTime }}s</p>
+          <p v-if="exifInfo.fNumber">光圈: f/{{ exifInfo.fNumber }}</p>
+          <p v-if="exifInfo.iso">ISO: {{ exifInfo.iso }}</p>
+          <p v-if="exifInfo.focalLength">焦距: {{ exifInfo.focalLength }}mm</p>
+        </div>
+        <div class="info-group" v-if="exifInfo.gpsLat && exifInfo.gpsLng">
+          <h4>GPS位置</h4>
+          <p>纬度: {{ exifInfo.gpsLat }}</p>
+          <p>经度: {{ exifInfo.gpsLng }}</p>
         </div>
       </el-aside>
     </el-container>
@@ -96,10 +110,23 @@
 import { useImageStore } from './stores/image'
 import { ref, watch } from 'vue'
 import heic2any from 'heic2any'
+import ExifReader from 'exifreader'
 
 const imageStore = useImageStore()
 const currentImageUrl = ref('')
 const thumbUrls = ref<Record<string, string>>({})
+const exifInfo = ref<any>({})
+
+// 转换GPS度分秒为十进制
+const convertGps = (gpsArr: number[], ref: string) => {
+  if (!gpsArr || gpsArr.length !== 3) return ''
+  const degrees = gpsArr[0]
+  const minutes = gpsArr[1] / 60
+  const seconds = gpsArr[2] / 3600
+  let result = degrees + minutes + seconds
+  if (ref === 'S' || ref === 'W') result = -result
+  return result.toFixed(6)
+}
 
 const convertHeic = async (path: string) => {
   if (path.toLowerCase().endsWith('.heic') || path.toLowerCase().endsWith('.heif')) {
@@ -117,8 +144,28 @@ const convertHeic = async (path: string) => {
 }
 
 watch(() => imageStore.currentImage, async (img) => {
+  exifInfo.value = {}
   if (img) {
     currentImageUrl.value = await convertHeic(img.path)
+    // 读取EXIF信息
+    try {
+      const res = await fetch(img.path)
+      const buffer = await res.arrayBuffer()
+      const tags = ExifReader.load(buffer)
+      exifInfo.value = {
+        make: tags.Make?.description || '',
+        model: tags.Model?.description || '',
+        dateTime: tags.DateTimeOriginal?.description || tags.DateTime?.description || '',
+        exposureTime: tags.ExposureTime?.description || '',
+        fNumber: tags.FNumber?.description || '',
+        iso: tags.ISOSpeedRatings?.description || '',
+        focalLength: tags.FocalLength?.description || '',
+        gpsLat: tags.GPSLatitude ? convertGps(tags.GPSLatitude.value, tags.GPSLatitudeRef?.value) : '',
+        gpsLng: tags.GPSLongitude ? convertGps(tags.GPSLongitude.value, tags.GPSLongitudeRef?.value) : ''
+      }
+    } catch (e) {
+      console.error('读取EXIF失败', e)
+    }
   } else {
     currentImageUrl.value = ''
   }
@@ -312,53 +359,22 @@ const formatTime = (time: Date) => {
   margin: 0 !important;
   padding: 0 !important;
 }
-.tool-group h4 {
-  margin-bottom: 10px;
-  color: #333;
-  font-size: 14px;
-}
-.tool-group :deep(.el-button) {
-  margin-bottom: 8px;
-  width: 100%;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-}
-.tool-group :deep(.el-button .el-icon) {
-  margin-right: 6px;
-  flex-shrink: 0;
-}
-.tool-group :deep(.el-button span) {
-  display: inline-block;
-  flex-shrink: 0;
-}
-.tool-group :deep(.el-button .el-icon) {
-  margin-right: 6px;
-  flex-shrink: 0;
-}
-.tool-group :deep(.el-button span) {
-  display: inline-block;
-}
-.tool-group h4 {
-  margin-bottom: 10px;
-  color: #333;
-  font-size: 14px;
-}
-.tool-group :deep(.el-button) {
-  margin-bottom: 8px;
-  width: 100%;
-  justify-content: flex-start;
-}
+
 .info-group {
   font-size: 12px;
   color: #666;
   line-height: 1.8;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+.info-group:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 .info-group h4 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #333;
   font-size: 14px;
 }

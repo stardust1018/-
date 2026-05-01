@@ -31,6 +31,7 @@
   "build": {
     "appId": "com.yinxiaoji.app",
     "productName": "印小集",
+    "icon": "build/icon",
     "directories": {
       "output": "release"
     },

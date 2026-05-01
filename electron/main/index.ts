@@ -19,7 +19,7 @@ let win: BrowserWindow | null
 
 function createWindow() {
   win = new BrowserWindow({
-    icon: path.join(process.env.VITE_PUBLIC, 'electron-vite.svg'),
+    icon: path.join(__dirname, '../../build/icon.png'),
     width: 1400,
     height: 900,
     webPreferences: {

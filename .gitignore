@@ -27,3 +27,9 @@ dist-electron
 # Electron builder
 release/
 dist/
+
+# Build icons (keep icon files)
+!build/
+build/*
+!build/icon.png
+!build/icon.ico

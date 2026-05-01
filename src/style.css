@@ -1,3 +1,36 @@
+/* 莫兰迪风格全局样式 - Morandi Style */
+:root {
+  /* 莫兰迪色系配色 */
+  --morandi-primary: #8B9DC3;      /* 灰蓝色 - 主色调 */
+  --morandi-primary-light: #A8B5D1;
+  --morandi-primary-dark: #6B7FA3;
+  
+  --morandi-secondary: #C8B6A6;    /* 灰粉色 */
+  --morandi-accent: #D4C5B9;       /* 米色 */
+  
+  --morandi-bg: #F5F3EF;           /* 淡米白 - 背景色 */
+  --morandi-sidebar: #E8E4DE;       /* 浅灰米 - 侧边栏 */
+  --morandi-card: #FAFAF8;          /* 卡片背景 */
+  
+  --morandi-text: #5D5D5D;          /* 深灰 - 主文字 */
+  --morandi-text-light: #8A8A8A;   /* 浅灰 - 次要文字 */
+  --morandi-border: #D8D2C8;        /* 浅灰边框 */
+  
+  --morandi-success: #A8C5A8;       /* 淡绿 - 已打印 */
+  --morandi-warning: #D4A574;      /* 淡橙 - 待打印 */
+  --morandi-unprinted: #B8B8B8;    /* 灰色 - 未打印 */
+  
+  --morandi-dark: #4A4A4A;          /* 深色区域背景 */
+  
+  /* Element Plus 主题覆盖 */
+  --el-color-primary: var(--morandi-primary);
+  --el-color-primary-light-3: var(--morandi-primary-light);
+  --el-color-primary-dark-2: var(--morandi-primary-dark);
+  --el-border-color: var(--morandi-border);
+  --el-border-color-light: #E8E4DE;
+  --el-fill-color-blank: var(--morandi-card);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,12 +38,60 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--morandi-bg);
+  color: var(--morandi-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #app {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--morandi-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--morandi-text-light);
+}
+
+/* Element Plus 按钮圆角优化 */
+.el-button {
+  border-radius: 6px !important;
+  transition: all 0.25s ease !important;
+}
+
+.el-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(139, 157, 195, 0.25) !important;
+}
+
+.el-button:active {
+  transform: translateY(0);
+}
+
+/* 过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
